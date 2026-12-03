@@ -19,7 +19,9 @@ description: Mature storybook-scroll editorial portfolio design system migrated 
 2. **再看本仓库打包的视觉图库与动效视频**：
    - 精选主图：`assets/refs/images/`（17 张核心定调图，含 `01_pin17_aeterna_hall.png`、`01_up03_banquet_vr.png`、`02_pin18_rotating_medallions.png`、`05_up08_working_crt.png`、`05_sevenform_type.png`、`05_jan_van_eyck_cracked.png`）
    - 全量图库：`assets/refs/pins/`（39 张）、`assets/refs/motion_pins/`（45 张）、`assets/refs/batch3_pins/`（32 张）、`assets/refs/uploaded/`（21 张）
-   - 原版动效 `.mp4`：`assets/refs/motion_videos/`（`01_108supply_loop.mp4`、`02_alethia_3d_scroll.mp4`、`03_9to5_publication.mp4`、`04_gsap_timeline_swap.mp4`）
+   - **必须先逐秒观看 `assets/refs/motion_videos/` 的 4 段 `.mp4` 原版动效视频**（`01_108supply_loop.mp4`、`02_alethia_3d_scroll.mp4`、`03_9to5_publication.mp4`、`04_gsap_timeline_swap.mp4`），严禁未看视频就瞎猜动效。
+   - **剧场主图防瞎画铁律**：优先直接引用 `assets/refs/images/` 的原图（如 `01_gate_of_heaven.jpg` 明亮蓝天石柱大门、`03_venus_whiteboard.jpg` 亮堂会议室维纳斯白板），严禁自行改画成暗黑地牢；如需 AI 重绘第 6–8 幕，必须严格遵循 `reed_portfolio_final_blueprint.md` 附带的中英文逐像素生图提示词。
+   - **中文字阶铁律（禁止字小没重点）**：正文统一 **`17px`**（行高 `1.9`），衬线大标题 **`36–48px`**，核心大数字 **`56px` 直接落暖纸**（配细线分隔，严禁套 4 个方框白卡片），重点金句配左侧 `2px` 竖线引文块与暖金下划线。
 3. **必参考的外部网站与动效源站**（完整检索与提取手册见 `references/08-inspiration-scouting-and-extraction.md`，做动效前先看原站，禁止凭空猜）：
    - 十大灵感与动效网站矩阵：`GSAP Showcase`（节奏感）、`Site of the Site`（个性作品集）、`Who Worst Star`（意料之外创意）、`CSS Design Awards`（排版体验完整度）、`Motion Sites`（动态网页与 AI 提示词）、`Exercise`（按风格锁方向）、`Landing Love`（整页录屏看滚动转场与 Details 导航细节）、`Frame a Gallery`（真实作品集主次排版）、`Recent`（海报配色）、`Pinterest`（高清素材与 `.mp4` 原片），配合 `Codrops` 与 `details.so`；
    - 本项目已锁定核心原版参考：Alethia（`02_alethia_3d_scroll.mp4`）、Aeterna（`01_pin17_aeterna_hall.png`）、图 `18` 旋转圆章目录（`02_pin18_rotating_medallions.png`）、`9 to 5`（`03_9to5_publication.mp4`）、`GSAP Timeline`（`04_gsap_timeline_swap.mp4`）、Codrops `SVGMaskScrollTransition` / `RelightingImages` / `ScrollTextMotion`。
