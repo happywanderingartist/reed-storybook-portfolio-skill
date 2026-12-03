@@ -1,47 +1,70 @@
 ---
 name: reed-storybook-portfolio-system
-description: Storybook-scroll editorial portfolio design system built on the Shopify Editions quiet-luxury paper foundation. Requires inspecting bundled reference images, motion videos, and verbatim copy inside assets/refs/ before writing any code.
+description: Mature storybook-scroll editorial portfolio design system migrated from Shopify Editions (V4.7). Preserves Shopify's quiet-luxury paper tokens, deadpan classical-meets-modern makeup/props, action-bound motion, and verify.mjs quality gates, while bundling 150+ curated reference images, .mp4 motion videos, and a 4-phase step-by-step execution workflow.
 ---
 
-# Reed Storybook Portfolio System（基于 Shopify Editions 升级定稿 V1.3）
+# Reed Storybook Portfolio System（V2.0 完整成熟版 · 基于 Shopify Editions 全面迁移）
 
-## 零号铁律：未读完素材与动效前，严禁写任何代码！（Read Before Coding）
-
-任何 AI Agent / 模型在使用本 Skill 前，**必须先按顺序读取仓库内以下资产**，绝对不允许凭空脑补或复用旧样板：
-1. **定稿文案与完整设计方案**（文案一字不改的唯一数据源）：
-   - `assets/refs/docs/portfolio_copy_v22_final.md`（**唯一合法正文来源**；严禁使用 `assets/starter/` 里的任何旧文案或 4 卡片样板！）
-   - `assets/refs/docs/reed_portfolio_final_blueprint.md`（9 页绘本长卷的逐页画面、排版与衔接定稿）
-2. **核心视觉参考图（必须逐张查看构图、人物面孔、肌理与比例）**：
-   - 第 1 屏：`assets/refs/images/01_pin17_aeterna_hall.png`（Aeterna 古典拱门光厅）、`01_up03_banquet_vr.png`（宴会戴 VR）、`01_gate_of_heaven.jpg`、`01_solana_arcade.jpg`
-   - 第 2 屏目录：`assets/refs/images/02_pin18_rotating_medallions.png`（**巨幅《抱银鼠的女子》背景 + 环绕发光旋转圆章**——第 2 屏必须 1:1 复刻此图，不要做成三张并排贴纸或纯文字黑条！）
-   - 第 3 屏：`assets/refs/images/03_venus_whiteboard.jpg`（维纳斯白板开会）
-   - 第 4 屏：`assets/refs/images/04_pearl_headphones.jpg`（戴耳机珍珠少女）
-   - 第 5 屏：`assets/refs/images/05_keyboard_girl.jpg`、`05_up08_working_crt.png`（Working! CRT 显示器）、`05_sevenform_type.png`（字体穿插）、`05_jan_van_eyck_cracked.png`（油画龟裂特写）
-   - 第 7 屏：`assets/refs/images/07_hug_focus_sage.jpg`、`07_hug_self_doubt.jpg`
-   - 第 8 屏：`assets/refs/images/08_dr_tulp_anatomy.jpg`、`08_emochi_couch.jpg`
-   - 第 9 屏：`assets/refs/images/09_morning_studio.jpg`、`09_velvet_envelope.jpg`
-3. **原版动效视频（必须参考逐秒运动机制，禁止胡乱自创）**：
-   - `assets/refs/motion_videos/02_alethia_3d_scroll.mp4`（第 1 屏 3D 穿门纵深）
-   - `assets/refs/motion_videos/01_108supply_loop.mp4`（画作微倾切入节奏参考）
-   - `assets/refs/motion_videos/03_9to5_publication.mp4`（展台倾斜 `16° → 0°` 翻平 + 标题压缩）
-   - `assets/refs/motion_videos/04_gsap_timeline_swap.mp4`（GSAP 暖金高光胶囊依次弹出）
+> **核心定位**：整体保留 **Shopify Editions 的静奢纸面质感、色彩系统、人物妆容表情、道具混搭与工程验收纪律**，仅针对个人作品集升级为 **「9 页绘本长卷（有画有字、毫不突兀）」**、**「`01–07` 文案一字不差可见」** 与 **「第 1 屏 3D 拱门光厅 + 第 2 屏图 18 旋转圆章目录」**。
 
 ---
 
-## 一、完整继承 Shopify Editions 的四大灵魂
+## 一、Skill 怎么用：4 阶段标准操作流（必须按顺序执行，严禁跳过）
 
-1. **色彩与纸面质感**：暖纸 `#dcdcd0`、阅读纸面 `#f7f7ee`、深墨 `#292919`、次级灰 `#5c5c4e`；全局叠加 `3%–4%` 极细 SVG `feTurbulence` 纸纹噪点与 `InvertedSobel (#FEFEEF)` 边缘光，严禁纯白 `#ffffff` 与 SaaS 4 格白卡片墙。
-2. **人物妆容、沉静表情与物件混搭**：保留古典名画人脸、油画龟裂笔触与沉静淡定神态（Deadpan），与现代耳机、VR、CRT、机械键盘、玻璃盆栽自然融合。
-3. **动效必须与人物动作/手中物品深度捆绑**：维纳斯画曲线时白板曲线生长；珍珠少女耳机外侧声波环扩散；学者敲键盘时 CRT 屏幕呼吸；HUG 牧羊女身旁小树轻摇；杜普医生鼠标手电筒实时照亮机器人解剖台。
-4. **静奢导航与性能纪律**：左侧 `13.5%` 透明悬浮罗马数字目录（加轻微暗影保障亮背景可读性）；横向防溢出用 `overflow-x: clip`，严禁大面积 `filter: blur()` 滚轮重绘。
+### Phase 1｜开工前必读素材与网站（未读完严禁写代码）
+1. **先读文案与定稿方案**：
+   - `assets/refs/docs/portfolio_copy_v22_final.md`（**唯一合法正文来源**，所有文字、数字、表格、原链必须 100% 保留）
+   - `assets/refs/docs/reed_portfolio_final_blueprint.md`（9 页绘本长卷每页画面、人物、排版与动效衔接）
+   - `assets/refs/docs/reed_inspiration_archive_and_breakdown.md`（130+ 张参考图与全部源站/Behance/Dribbble/Pinterest 链接总表）
+2. **再看本仓库打包的视觉图库与动效视频**：
+   - 精选主图：`assets/refs/images/`（17 张核心定调图，含 `01_pin17_aeterna_hall.png`、`01_up03_banquet_vr.png`、`02_pin18_rotating_medallions.png`、`05_up08_working_crt.png`、`05_sevenform_type.png`、`05_jan_van_eyck_cracked.png`）
+   - 全量图库：`assets/refs/pins/`（39 张）、`assets/refs/motion_pins/`（45 张）、`assets/refs/batch3_pins/`（32 张）、`assets/refs/uploaded/`（21 张）
+   - 原版动效 `.mp4`：`assets/refs/motion_videos/`（`01_108supply_loop.mp4`、`02_alethia_3d_scroll.mp4`、`03_9to5_publication.mp4`、`04_gsap_timeline_swap.mp4`）
+3. **必参考的外部网站与动效源站**（做动效前先看原站，禁止凭空猜）：
+   - 3D 滚轮纵深穿门：Alethia（`02_alethia_3d_scroll.mp4`）& Aeterna 拱门光厅（`01_pin17_aeterna_hall.png`）
+   - 旋转圆章目录：图 `18`（`02_pin18_rotating_medallions.png`）
+   - 编辑部展台翻平与标题压缩：`9 to 5`（`03_9to5_publication.mp4`）
+   - GSAP 暖金高光胶囊与卡片交换：`GSAP Timeline`（`04_gsap_timeline_swap.mp4`）
+   - Codrops 前沿动效源站：`https://tympanus.net/Tutorials/SVGMaskScrollTransition/`（SVG 百叶窗遮罩）、`https://tympanus.net/Tutorials/RelightingImages/`（鼠标深度重打光）、`https://github.com/codrops/ScrollTextMotion`（文字逐行裁切聚焦）
+   - 排版与细节灵感库：`https://www.details.so/`、`https://gsap.com/showcase/`、Behance（`Musei Vaticani` / `Caravaggio` / `Altento` / `Museo`）
 
-## 二、绘本长卷与 9 页结构规则
+### Phase 2｜如何设计每一页的方案（禁止千篇一律）
+1. **每章拆成「人物剧场屏 + 杂志解释栏」**：
+   - 上半屏 `100vh` 整面剧场只站可一眼认出的名画大人物 + 1 行标题（不堆正文）；
+   - 下半屏暖纸 `#dcdcd0 / #f7f7ee`（或深墨色）解释栏，**每页排版必须做出明显差异**（4:8 错落大数字 / 左表右声波节点 / 2×2 专题 + 流程图 + 9 行全表 / 双表 + 4 列卡片 / 漏斗 + P0/P1 双栏表），严禁做成一模一样的 4 格方框白卡片！
+2. **明确写清每页的衔接动作**：如圆角纸幕上滑叠接、飘浮书页/树叶跨屏落入、SVG 百叶窗揭幕、晨光暖白回暖。
 
-5. **开篇两屏仪式**：第 1 屏 `Aeterna` 拱门光厅 × `宴会戴 VR` 3D 穿门（标题落底不挡画）；第 2 屏严格 1:1 复刻 `02_pin18_rotating_medallions.png`（巨幅油画底 + 6 枚自动公转发光圆章，转至中央放大高亮，头像保持正立）。
-6. **剧场与解释栏交替衔接**：上半屏 `100vh` 整面大人物剧场 → 圆角纸幕 / SVG 百叶窗平滑过渡 → 下半屏暖纸杂志解释栏（每页版式做出明显差异）。
-7. **文案一字不差，清晰可见**：100% 完整保留 `portfolio_copy_v22_final.md` 的 `01–07` 全文、数字与表格，严禁删改或藏进弹窗。
-8. **START 与 HUG 独立成章，Lovable × Emochi 合并成章，晨光画室与 3D 丝绒信封收尾**。
+### Phase 3｜分步写码与基础 Token 迁移（严禁一次生成全站）
+1. **复用 Shopify 成熟 CSS 基础**：直接沿用 `assets/starter/css/tokens.css` 与 `layout.css` 的色阶、字体回退与安全边距，**严禁复用任何旧样板 HTML 文案**。
+2. **分 5 步渐进施工**（详见 `references/07-ai-studio-prompts.md`）：Step 0 总纲领 → Step 1 第 1–2 屏 → Step 2 第 3–4 屏 → Step 3 第 5–7 屏 → Step 4 第 8–9 屏 → Step 5 全站总检。
 
-## 三、细则与校验脚本
-- `references/01-overturns-and-truth.md` ~ `05-page-recipes-and-verification.md`、`scripts/verify.mjs`
-- `references/06-storybook-scroll-and-motion.md`、`references/07-ai-studio-prompts.md`
+### Phase 4｜工程验收（沿用 Shopify 校验标准）
+1. 运行 `node scripts/verify.mjs <项目目录>`（检查 HTML 结构、9 条 Style Guards、字体与透明度资源）；
+2. 在 `1280×800` 与移动端实际滚动检查：零控制台报错、左栏透明目录在亮/暗背景上均可读、无大面积 CSS `filter: blur()` 滚轮卡顿、全部 `01–07` 文案一字不漏。
+
+---
+
+## 二、全面迁移自 Shopify Editions 的核心设计铁律
+
+1. **色彩与纸面质感（`references/02-design-tokens.md`）**：
+   - 暖纸 `#dcdcd0`、阅读纸面 `#f7f7ee`、深墨正文 `#292919`、次级灰 `#5c5c4e`（暗场剧场 `#0c0e13 / #141821`）；
+   - 全局叠加 `3%–4%` 极细 SVG `feTurbulence` 纸纹噪点、装帧中缝折痕、撕裂纸边（Deckled Edge）与 `InvertedSobel (#FEFEEF)` 边缘光，严禁纯白 `#ffffff` 与廉价霓虹。
+2. **人物妆容、沉静表情与物件混搭（`references/03-painting-and-layers.md`）**：
+   - 保留古典名画人脸、油画龟裂笔触与沉静淡定表情（Deadpan）；画板、礼帽、蕾丝领、丝绸裙摆与现代耳机、VR、CRT、机械键盘、玻璃盆栽自然融入同一暖油画光影。
+3. **动效必须与人物动作/手中物品捆绑（`references/04-motion-and-stage3d.md`）**：
+   - 错频呼吸微漂浮（`4.7s / 6.3s / 13.1s`）+ 鼠标 3 层景深视差 + 各幕专属动作绑定（维纳斯画白板曲线生长、珍珠少女耳机声波脉冲、学者 CRT 屏幕呼吸、HUG 小树摇曳、杜普医生鼠标手电筒照亮解剖台）。
+4. **排版与防溢出纪律（`references/05-page-recipes-and-verification.md`）**：
+   - 左侧 `13.5%` 透明无底框悬浮罗马数字目录（`background: transparent; mix-blend-mode: difference`，窄屏 `<940px` 收起）；
+   - 横向防溢出用 `overflow-x: clip`，严禁 `overflow: hidden` 破坏 `sticky`。
+
+---
+
+## 三、仓库内全部参考手册索引
+- `references/01-overturns-and-truth.md` — Shopify 反常识真相与实证基准
+- `references/02-design-tokens.md` — 色彩、纸纹、折痕、字体与透明左栏 Token
+- `references/03-painting-and-layers.md` — 名画人物妆容、表情、道具混搭与多层抠图
+- `references/04-motion-and-stage3d.md` — 3D 舞台、不对称呼吸周期与动作绑定动效
+- `references/05-page-recipes-and-verification.md` — 12 栏阅读室、Mat-Board 装裱、中文密度与 9 条 Guard
+- `references/06-storybook-scroll-and-motion.md` — 绘本长卷架构与原版动效 1:1 复刻参数
+- `references/07-ai-studio-prompts.md` — AI Studio 5 步分块施工指令
+- `scripts/verify.mjs` — 自动化静奢规范与资源校验脚本
