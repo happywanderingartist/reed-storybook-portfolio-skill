@@ -20,13 +20,9 @@ description: Mature storybook-scroll editorial portfolio design system migrated 
    - 精选主图：`assets/refs/images/`（17 张核心定调图，含 `01_pin17_aeterna_hall.png`、`01_up03_banquet_vr.png`、`02_pin18_rotating_medallions.png`、`05_up08_working_crt.png`、`05_sevenform_type.png`、`05_jan_van_eyck_cracked.png`）
    - 全量图库：`assets/refs/pins/`（39 张）、`assets/refs/motion_pins/`（45 张）、`assets/refs/batch3_pins/`（32 张）、`assets/refs/uploaded/`（21 张）
    - 原版动效 `.mp4`：`assets/refs/motion_videos/`（`01_108supply_loop.mp4`、`02_alethia_3d_scroll.mp4`、`03_9to5_publication.mp4`、`04_gsap_timeline_swap.mp4`）
-3. **必参考的外部网站与动效源站**（做动效前先看原站，禁止凭空猜）：
-   - 3D 滚轮纵深穿门：Alethia（`02_alethia_3d_scroll.mp4`）& Aeterna 拱门光厅（`01_pin17_aeterna_hall.png`）
-   - 旋转圆章目录：图 `18`（`02_pin18_rotating_medallions.png`）
-   - 编辑部展台翻平与标题压缩：`9 to 5`（`03_9to5_publication.mp4`）
-   - GSAP 暖金高光胶囊与卡片交换：`GSAP Timeline`（`04_gsap_timeline_swap.mp4`）
-   - Codrops 前沿动效源站：`https://tympanus.net/Tutorials/SVGMaskScrollTransition/`（SVG 百叶窗遮罩）、`https://tympanus.net/Tutorials/RelightingImages/`（鼠标深度重打光）、`https://github.com/codrops/ScrollTextMotion`（文字逐行裁切聚焦）
-   - 排版与细节灵感库：`https://www.details.so/`、`https://gsap.com/showcase/`、Behance（`Musei Vaticani` / `Caravaggio` / `Altento` / `Museo`）
+3. **必参考的外部网站与动效源站**（完整检索与提取手册见 `references/08-inspiration-scouting-and-extraction.md`，做动效前先看原站，禁止凭空猜）：
+   - 十大灵感与动效网站矩阵：`GSAP Showcase`（节奏感）、`Site of the Site`（个性作品集）、`Who Worst Star`（意料之外创意）、`CSS Design Awards`（排版体验完整度）、`Motion Sites`（动态网页与 AI 提示词）、`Exercise`（按风格锁方向）、`Landing Love`（整页录屏看滚动转场与 Details 导航细节）、`Frame a Gallery`（真实作品集主次排版）、`Recent`（海报配色）、`Pinterest`（高清素材与 `.mp4` 原片），配合 `Codrops` 与 `details.so`；
+   - 本项目已锁定核心原版参考：Alethia（`02_alethia_3d_scroll.mp4`）、Aeterna（`01_pin17_aeterna_hall.png`）、图 `18` 旋转圆章目录（`02_pin18_rotating_medallions.png`）、`9 to 5`（`03_9to5_publication.mp4`）、`GSAP Timeline`（`04_gsap_timeline_swap.mp4`）、Codrops `SVGMaskScrollTransition` / `RelightingImages` / `ScrollTextMotion`。
 
 ### Phase 2｜如何设计每一页的方案（禁止千篇一律）
 1. **每章拆成「人物剧场屏 + 杂志解释栏」**：
@@ -67,4 +63,5 @@ description: Mature storybook-scroll editorial portfolio design system migrated 
 - `references/05-page-recipes-and-verification.md` — 12 栏阅读室、Mat-Board 装裱、中文密度与 9 条 Guard
 - `references/06-storybook-scroll-and-motion.md` — 绘本长卷架构与原版动效 1:1 复刻参数
 - `references/07-ai-studio-prompts.md` — AI Studio 5 步分块施工指令
+- `references/08-inspiration-scouting-and-extraction.md` — 十大灵感网站矩阵与四步素材提取法
 - `scripts/verify.mjs` — 自动化静奢规范与资源校验脚本
