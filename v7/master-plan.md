@@ -572,32 +572,58 @@ border-color:rgba(242,239,230,.12)
 | 前景白花 | 左 `-6vw` 宽 34vw、右 `-8vw` 宽 38vw、中 `30vw` 宽 26vw | 必须用 `scale(.6)` 补偿才进得了画面 |
 | 雪山 | 用平滑曲线 `C` 与 `Q`，**不要折线三角形** | 折线看起来生硬 |
 
+## 3.5b 门洞的光影逻辑（决定标题能不能读）
+
+**这一条比构图更重要。** 「门洞中心留白」不是「留一块浅蓝天空」，而是「留一块逆光的暗」。浅蓝天 + 白标题的对比度约 1.8:1，读不出来；靠 CSS 径向暗斑去补，就会在字周围糊出一圈脏灰——这是 V4 与 P1-V1 两次翻车的同一个根因。
+
+正确的光：
+
+| 区域 | 明暗 | 理由 |
+|---|---|---|
+| 门外远景（雪山、天空） | **亮**，清晨天光 | 这是"穿过去之后"要去的地方 |
+| 门洞内侧（柱内侧、地面、三人所在） | **压暗**，比远景低 2–3 档 | 逆光；观者站在暗处往外看 |
+| 门框边缘 | 一道极细的硬边高光 | 光的边界要清楚，才像真门 |
+
+三个连带收益，一次解决三件事：
+
+1. **标题白字压暗部**，对比度自然够，不需要任何 scrim。
+2. **三个人物变成半剪影**，只留边缘光——"抠图贴纸感"自动消失，这是最省力的解法，比要求重画三种光照可靠得多。
+3. **"穿门"有戏**：从暗门洞推进到明亮雪山，明暗本身就在讲前进。
+
 ## 3.6 标题版式
 
 | 项 | 规定 |
 |---|---|
 | 主标题 | 「胡颀睿」黑体 900 / 96px / 行高 1.0 / 字距 -.03em |
 | 英文名 | 「REED」Inter 500 / 24px / 字距 .3em / 全大写 |
-| 副标 | 「AI 内容策略 · 产品运营 · 品牌公关」16px / 透明度 .75 |
+| 副标 | 「AI 内容策略 · 产品运营 · 品牌公关」18px（--t2）/ 透明度 .75 |
 | 位置 | 门洞中心，垂直 50%，水平居中；左右各留 ≥ 20vw 空白 |
-| 遮罩 | 标题下垫 200px 径向暗遮罩（`rgba(14,14,12,.28)`），保证雪山背景下可读 |
-| 退场 | 滚动 0→55% 线性淡出到 0 |
+| 遮罩 | **禁止**用 CSS 径向暗斑找底。可读性由 3.5b 的门洞逆光承担；最多允许 1px 极淡投影 `0 2px 12px rgba(14,14,12,.28)` |
+| 退场 | 滚动 0→70% 开始淡出，88% 归零（55% 太早，中段会空） |
 
 ## 3.7 提示词｜首屏主画面（中英文）
 
 **中文：**
 
-> 生成一幅竖构图的古典建筑景观，用于网页首屏。画面正中是一条由两排高大古典石柱构成的门廊，向远处延伸，形成强烈的透视纵深。石柱为浅米色的多立克柱式，表面有细微的岁月磨损与大理石纹理，柱身投下柔和的侧光阴影。透过门洞可以看到远处连绵的雪山，山顶有积雪，山体呈冷灰蓝色；雪山上方是明亮的清晨天空，从底部的淡青蓝渐变到顶部的深天蓝，有几缕极薄的白云。门洞地面是浅色的石板路，向远处收窄。画面左右两侧的下角各有一丛**严重虚化的白色花枝**（前景散景，失焦，只留柔和的光斑与轮廓），右上角有一枝橄榄枝斜伸入画面。空气中有极淡的金色浮尘与几缕 1px 细白星轨线。
+> 生成一幅古典建筑景观，用于网页首屏。视点站在**门洞内侧的暗处**向外看：画面左右两排高大古典石柱由画框外伸入（柱头与柱础都在画外），柱身内侧是深的暗部，只在上缘勾一道极细的硬边高光。门洞内侧的地面是浅灰石板，处于阴影中，比门外暗两到三档。透过门洞是**明亮**的远景：连绵雪山呈冷灰蓝，山顶积雪，雪山上方的清晨天空从地平线的淡青灰渐变到上部的冷天蓝。门外的亮与门内的暗形成明确的明暗边界，**整幅画的光从门外射进来，是逆光**。
 >
-> 风格：古典油画与现代摄影结合，光线明亮通透，色调清爽偏冷，构图对称。**横幅 16:9。画面里不要任何文字、标签、边框、圆形辅助线、水印。**
+> 色彩：雪山的白不要纯白，偏灰偏冷；天空的蓝要**灰、要退**，不要高饱和的青蓝；湖面（若入画）用灰蓝 `#7fa8bf` 一类的低饱和色，**严禁荧光青蓝**。整幅画的颜色克制在三个色相内：石灰米、冷灰蓝、一点暖金。
+>
+> 质感：可见的油画笔触与颜料厚度，山体与天空都要有笔触方向，不要均匀渐变、不要照片级平滑渲染。
+>
+> **横幅 16:9。画面里不要任何文字、标签、边框、圆形辅助线、水印。不要人物，不要花，不要堤道栈桥。**
 
 **English:**
 
-> A vertical classical architectural vista for a website hero. Dead center: a colonnade of two rows of tall Doric columns receding into depth, creating strong one-point perspective. Columns are pale cream limestone with subtle weathering and marble veining, casting soft side-lit shadows. Through the portal, distant snow-capped mountains in cool grey-blue; above them a bright early-morning sky gradient from pale cyan at the horizon to deep azure at the top, with a few wispy cirrus clouds. Pale stone paving on the ground plane narrowing toward the vanishing point. In the lower left and lower right corners, **heavily defocused white blossom branches** (foreground bokeh, out of focus, only soft light orbs and silhouettes). An olive branch enters from the upper right. Faint golden dust motes and a few 1px white star-trail lines in the air.
+> A classical architectural vista for a website hero. The viewer stands **in the shadowed interior of the gate**, looking outward. Two rows of tall Doric columns enter from beyond the frame edges (capitals and bases both cropped out), their inner faces in deep shadow, with one thin hard rim highlight along the upper edge. The ground inside the portal is pale grey stone paving, in shade, two to three stops darker than outside. Beyond the gate: a **bright** vista — rolling snow-capped mountains in cool grey-blue, and above them an early-morning sky grading from pale grey-cyan at the horizon to cool azure higher up. The brightness outside against the darkness inside forms a crisp light boundary; **all light comes from beyond the gate — this is backlit.**
 >
-> Style: classical oil painting fused with modern photography, bright airy light, cool fresh palette, symmetrical composition. **16:9 landscape. No text, no labels, no frames, no circular guides, no watermarks.**
+> Palette: snow is not pure white but cool grey; the sky blue is **muted and receding**, never saturated cyan; any water reads low-saturation grey-blue like `#7fa8bf` — **no neon turquoise**. Hold the whole image to three hues: limestone cream, cool grey-blue, a touch of warm gold.
+>
+> Texture: visible oil brushwork and paint body; directional strokes in both mountain masses and sky. No smooth gradient, no photo-realistic rendering.
+>
+> **16:9 landscape. No text, no labels, no frames, no circular guides, no watermarks. No figures, no blossoms, no causeway or pier.**
 
-**注意**：如果 Gemini 的画面里出现了文字，用这条追加提示：`Remove all text, labels, frames and circular guide lines. Keep only the landscape, the columns and the blossoms.`
+**注意**：如果 Gemini 的画面里出现了文字，用这条追加提示：`Remove all text, labels, frames and circular guide lines. Keep only the gate, the columns and the vista. No people, no flowers, no path.`
 
 ## 3.7b 提示词｜门洞里的三位借形人物（诙谐感的第一个落点）
 
@@ -1308,6 +1334,9 @@ border-color:rgba(242,239,230,.12)
 ### A3. 审美（0.7 的十条，逐条查）
 
 - [ ] 每张主图只有一个主光源
+- [ ] 第 1 屏门洞是逆光暗部（3.5b），门内比门外暗 2–3 档
+- [ ] 第 1 屏标题可读性靠逆光承担，**没有任何 CSS 径向暗斑**在标题背后
+- [ ] 湖水/天空没有荧光青蓝，饱和退到背景里
 - [ ] 全站画法统一（古典油画笔触 + 现代摄影构图），没有混入水彩/3D/平涂
 - [ ] 单张主图主色 ≤ 3 个，没有彩虹色与荧光撞色
 - [ ] 皮肤有颜料厚度，没有塑料感与过度磨皮
