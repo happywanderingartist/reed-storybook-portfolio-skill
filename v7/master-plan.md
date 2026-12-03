@@ -238,13 +238,13 @@ P3-d 案例 B（四张色块卡）              → 看截图
   --font-serif:   "Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
   --font-num:     "Inter","Noto Sans SC",sans-serif;
 
-  /* ---------- 字阶（离散值，禁止区间） ---------- */
+  /* ---------- 字阶（离散值，禁止区间；9 档必须单调递增，t8 最大） ---------- */
   --t0:13px; --t1:16px; --t2:18px; --t3:22px; --t4:24px;
-  --t5:30px; --t6:48px; --t7:72px; --t8:56px;
+  --t5:30px; --t6:48px; --t7:56px; --t8:72px;
 
   /* ---------- 宽度 ---------- */
   --site:1280px; --w-body:680px; --w-quote:480px; --w-wide:840px;
-  --side:42px;
+  --side:42px;   /* 只给 .wrap 的页面左右边距。左侧罗马数字导航是 14px，**不要复用它** */
 
   /* ---------- 纵向基线：所有间距必须是 8 的倍数 ---------- */
   --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px;
@@ -337,6 +337,7 @@ export const icon = (name, cls='ic') =>
 
 - [ ] `tokens.css` 里没有任何裸像素间距（全部走 `--sp-*`）
 - [ ] 字阶只有 13/16/18/22/24/30/48/56/72 九个值，没有 17px、20px、28px
+- [ ] 字阶**单调递增**：`--t0 < --t1 < … < --t8`，`--t8` 必须是 72px（核心数字），`--t7` 是 56px（次核心数字）
 - [ ] 缓动曲线全站只有 `--ease` 一条
 - [ ] 图标能正常渲染成**线框**，不是实心块
 - [ ] 写一个测试页，`getComputedStyle` 量出字体确实是 Noto Sans SC / Noto Serif SC，不是系统默认
